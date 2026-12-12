@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Skládání koncových měrek</title>
-<meta name="claude:search" content="Kalkulačka pro skládání koncových měrek z 88dílné sady. Zadáš rozměr v mm a aplikace vybere nejméně měrek, které dají součet. Obsahuje přehled sady, oblíbené rozměry a možnost označit chybějící měrky.">
+<meta name="description" content="Kalkulačka pro skládání koncových měrek z 88dílné sady. Zadáš rozměr v mm a aplikace vybere nejméně měrek, které dají součet.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<script>try{var t=JSON.parse(localStorage.getItem("theme"));if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#f3f4f6;--surf:#fff;--ink:#101317;--mute:#6a727c;--line:#e3e6ea;--acc:#ff5a1f;--accsoft:#ffece4;--onacc:#fff;--bad:#c62828;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -15,122 +16,87 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
-h1{font:700 32px/1 "Space Grotesk",system-ui,sans-serif;margin:8px 0 4px;letter-spacing:-.02em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 4px}
+h1{font:800 32px/1 Outfit,system-ui,sans-serif;margin:0;letter-spacing:.03em;text-transform:uppercase}
+.thm{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surf);color:var(--mute);cursor:pointer;opacity:.82;transition:opacity .15s,border-color .15s,transform .12s;-webkit-tap-highlight-color:transparent}
+.thm:hover{opacity:1;border-color:var(--mute)}
+.thm:active{transform:scale(.92)}
+.thm svg{width:16px;height:16px;display:block}
 .sub{margin:0 0 20px;color:var(--mute)}
 .inp{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:8px 8px 8px 20px}
-input[type=text]{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:700 36px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;padding:6px 0;font-variant-numeric:tabular-nums}
+input[type=text]{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:700 36px Outfit,system-ui,sans-serif;letter-spacing:-.01em;padding:6px 0;font-variant-numeric:tabular-nums}
 input[type=text]::placeholder{color:var(--line)}
 input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .inp:focus-within{border-color:var(--acc)}
 .unit{color:var(--mute);font-weight:500}
-.go{font:600 16px Inter,system-ui,sans-serif;padding:16px 20px;border:0;border-radius:14px;background:var(--acc);color:var(--onacc)}
+.go{font:700 15px Outfit,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:16px 20px;border:0;border-radius:14px;background:var(--acc);color:var(--onacc);cursor:pointer}
 .favs{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
 .favs::-webkit-scrollbar{display:none}
-.chip{flex:none;font:500 15px Inter,system-ui,sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surf);color:var(--ink)}
-.link{background:none;border:0;color:var(--acc);font:500 15px Inter,system-ui,sans-serif;padding:8px 0}
+.chip{flex:none;font:600 15px Outfit,system-ui,sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surf);color:var(--ink);cursor:pointer}
+.link{background:none;border:0;color:var(--acc);font:600 14px Outfit,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:8px 0;cursor:pointer}
 .err{color:var(--bad);margin:16px 4px 0;font-weight:500}
 .meta{display:flex;justify-content:space-between;align-items:baseline;margin:24px 4px 10px}
-.meta b{font:700 22px "Space Grotesk",system-ui,sans-serif}
+.meta b{font:700 22px Outfit,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .meta span{color:var(--mute);font-size:15px}
-.rts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.rt{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px}
-.rt b{display:block;font:700 28px/1.1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.rt i{font-style:normal;color:var(--mute);font-size:13px}
-.set{margin-top:28px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:4px 16px}
-.set summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
-.set summary::-webkit-details-marker{display:none}
+.rts{display:grid;grid-template-columns:1fr;gap:10px}
+.rt{background:var(--accsoft);border:1px solid var(--acc);border-radius:16px;box-shadow:0 4px 10px rgba(255,90,31,.18),0 1px 0 rgba(255,255,255,.5) inset;position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.rt::before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
+.rt b{display:inline;margin:0;font:700 30px/1.1 Outfit,system-ui,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rt i{font-style:normal;color:var(--mute);font-size:13px;margin-left:auto}
+.rt em{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 15px/28px Outfit,sans-serif;text-align:center;font-style:normal}
 .edit{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--mute);font-size:15px}
 .edit input{width:20px;height:20px;accent-color:var(--acc)}
 .grp{margin-bottom:14px}
-.grp>div:first-child{font-size:13px;color:var(--mute);margin-bottom:6px}
+.grp>div:first-child{font-size:13px;color:var(--mute);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 .tiles{display:flex;flex-wrap:wrap;gap:6px}
-.t{min-width:50px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.t.used{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+.t{min-width:50px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.t.used{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
 .t.miss{text-decoration:line-through;opacity:.35}
-
-.hero{display:block;width:100%;max-width:340px;height:auto;margin:18px auto 0}
 .resbox{margin-top:22px;padding:6px 14px 16px;background:var(--surf);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:22px;box-shadow:0 10px 30px rgba(255,90,31,.12),0 2px 6px rgba(0,0,0,.06)}
 .resbox .meta{margin:14px 2px 12px}
-.rt{background:var(--accsoft);border:1px solid var(--acc);border-radius:16px;box-shadow:0 4px 10px rgba(255,90,31,.18),0 1px 0 rgba(255,255,255,.5) inset;position:relative}
-.rt::before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
-.rt b{margin-top:2px}
-.rts{grid-template-columns:1fr}
-.rt{display:flex;align-items:center;gap:12px;padding:12px 16px}
-.rt b{display:inline;margin:0;font-size:30px}
-.rt i{margin-left:auto}
-.rt em{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 15px/28px "Space Grotesk",sans-serif;text-align:center;font-style:normal}
-.show{margin-top:14px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:4px 16px 14px}
-.show summary{cursor:pointer;padding:14px 0 10px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
-.show summary::-webkit-details-marker{display:none}
-.casewrap{overflow-x:auto;border-radius:12px}
-.case{display:block;width:100%;height:auto}
-.casewrap.big .case{width:900px;max-width:none}
-.cap .link{padding:0 0 0 6px}
-.mk{animation:pop .45s ease-out both}
-.mk .hl{animation:glow 1.4s ease-in-out infinite}
+.case{display:block;width:100%;height:auto;cursor:zoom-in}
+.mk{animation:pop .4s ease-out both}
+.mk .hl{animation:glow 1.5s ease-in-out infinite}
 @keyframes pop{from{opacity:0}to{opacity:1}}
-@keyframes glow{50%{opacity:.6}}
+@keyframes glow{50%{opacity:.72}}
 @media (prefers-reduced-motion:reduce){.mk,.mk .hl{animation:none}}
 .cap{margin:10px 2px 0;color:var(--mute);font-size:14px}
-.altlist{display:flex;flex-direction:column;gap:8px}
-.alt-b{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 14px;font:500 15px Inter,system-ui,sans-serif}
-.alt-b b{display:block;font:700 18px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
-.alt-b small{color:var(--mute);font-size:13px}
-.alt-b.on{border-color:var(--acc);background:var(--accsoft)}
-.set,.show{padding:0;overflow:hidden;border:2px solid var(--acc);box-shadow:0 6px 18px rgba(255,90,31,.14)}
-.set summary,.show summary{padding:16px 18px;background:var(--accsoft);font:700 19px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);align-items:center;gap:12px}
-.set summary::after,.show summary::after{content:"";flex:none;width:11px;height:11px;margin:-4px 4px 0 0;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(45deg);transition:transform .2s,margin .2s}
-.set[open] summary::after,.show[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
-.set>:not(summary),.show>:not(summary){margin-left:16px;margin-right:16px}
-.set>summary+*,.show>summary+*{margin-top:14px}
-.set[open]>:last-child,.show[open]>:last-child{margin-bottom:16px}
-.case{cursor:zoom-in}
-.fs{position:fixed;inset:0;z-index:100;background:#0b0e11;overflow:hidden}
+.fs{position:fixed;inset:0;z-index:100;background:#14181f;overflow:hidden}
 .fsbox{position:absolute;transform-origin:top left;padding:10px}
 .fsbox svg{display:block;width:100%;height:100%}
-.fsx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px}
-.wt{font:700 24px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:28px 4px 0}
+.fsx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
 .win{margin-top:14px;background:var(--surf);border:2px solid var(--acc);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px rgba(255,90,31,.15)}
 .win header{display:flex;align-items:baseline;gap:10px;padding:14px 18px;background:var(--accsoft)}
-.win header b{font:700 20px "Space Grotesk",system-ui,sans-serif}
+.win header b{font:700 20px Outfit,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .win header span{margin-left:auto;color:var(--mute);font-size:14px}
-.win .eq{padding:14px 18px 10px;font:700 24px/1.25 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+.win .eq{padding:14px 18px 10px;font:700 24px/1.25 Outfit,system-ui,sans-serif;letter-spacing:-.01em}
 .win .case{width:100%;padding:0 6px 8px}
-.wt+.win{margin-top:12px}
-.ibs{display:flex;flex-direction:column;gap:14px;margin-top:22px}
-.ib{position:relative;display:block;width:100%;padding:0;border:2px solid var(--acc);border-radius:22px;overflow:hidden;background:#18222e;box-shadow:0 8px 22px rgba(255,90,31,.18);text-align:left;color:#fff;font:inherit}
-.ib[hidden]{display:none}
-.ib:active{transform:scale(.99)}
-.ibimg{display:block;aspect-ratio:900/510;width:100%}
-.ibimg svg{display:block;width:100%;height:100%}
-.ibt{position:absolute;left:0;right:0;bottom:0;padding:40px 64px 14px 18px;display:flex;flex-direction:column;background:linear-gradient(transparent,rgba(8,12,16,.94));pointer-events:none}
-.ibt b{font:700 22px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
-.ibt small{color:#d7dde2;font-size:14px}
-.ib::after{content:"";position:absolute;right:16px;bottom:16px;width:36px;height:36px;border-radius:50%;background:var(--acc)}
-.ib::before{content:"";position:absolute;right:29px;bottom:29px;width:9px;height:9px;border-top:3px solid #fff;border-right:3px solid #fff;transform:rotate(45deg);z-index:2}
 .sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheethead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
-.sheethead b{font:700 22px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
-.sx{width:44px;height:44px;border-radius:50%;border:0;background:var(--accsoft);color:var(--ink);font-size:20px}
+.sheethead b{font:700 21px Outfit,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.sx{width:44px;height:44px;border-radius:50%;border:0;background:var(--accsoft);color:var(--ink);font-size:20px;cursor:pointer}
 .sheetbody{max-width:520px;margin:0 auto;padding:6px 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
 .sheetbody .edit{margin:14px 0}
-.ics{display:flex;justify-content:center;gap:24px;margin-top:28px}
-.ic{display:flex;flex-direction:column;align-items:center;gap:9px;width:84px;padding:0;background:none;border:0;color:var(--ink);font:inherit;-webkit-tap-highlight-color:transparent}
-.icb{position:relative;display:block;width:76px;height:76px;border-radius:22%;box-shadow:0 7px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s}
-.icb svg{display:block;width:100%;height:100%}
-.ic:active .icb{transform:scale(.92)}
-.ic:disabled{opacity:.35}
+.ics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:400px;margin:32px auto 0}
+.ic{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ic:disabled{cursor:default;opacity:.38}
+.icb{position:relative;display:block;width:100%;max-width:116px;aspect-ratio:1/1;border-radius:24px;box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s}
+.icb svg{position:absolute;inset:8%;width:84%;height:84%;display:block}
+.ic:not(:disabled):active .icb{transform:scale(.93)}
 .ic1{background:linear-gradient(150deg,#ff9a63,#ff5a1f)}
 .ic2{background:linear-gradient(150deg,#66747f,#2c353d)}
 .ic3{background:linear-gradient(150deg,#fbfbfc,#c9ced3)}
-.icl{font:500 14px Inter,system-ui,sans-serif;text-align:center}
-.bdg{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--acc);color:#fff;font:700 14px/24px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.icl{font:700 15px Outfit,system-ui,sans-serif;text-align:center;line-height:1.2;text-transform:uppercase;letter-spacing:.04em}
+.bdg{position:absolute;top:-7px;right:-7px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--acc);color:#fff;font:700 14px/26px Outfit,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg);z-index:2}
 .bdg[hidden]{display:none}
 </style></head>
 <body>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <main>
+<div class="top">
 <h1>Měrky</h1>
+<button class="thm" id="thm" type="button" aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim"></button>
+</div>
 <p class="sub">Zadej rozměr a uvidíš, které měrky složit.</p>
 <div class="inp">
 <input id="in" type="text" inputmode="decimal" autocomplete="off" placeholder="37,845" aria-label="Požadovaný rozměr v milimetrech">
@@ -141,9 +107,9 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 <button class="link" id="save" hidden>+ Uložit do oblíbených</button>
 <div id="out"></div>
 <div class="ics">
-<button class="ic" id="ib1" type="button" disabled><span class="icb ic1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="14" width="46" height="36" rx="5" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><g fill="#fff"><rect x="15" y="20" width="3" height="7" rx="1"/><rect x="22" y="20" width="3" height="7" rx="1"/><rect x="29" y="20" width="3" height="7" rx="1"/><rect x="36" y="20" width="3" height="7" rx="1"/><rect x="43" y="20" width="3" height="7" rx="1"/><rect x="15" y="37" width="3" height="7" rx="1"/><rect x="22" y="37" width="3" height="7" rx="1"/><rect x="43" y="37" width="3" height="7" rx="1"/></g><circle cx="35" cy="40" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><rect x="33.5" y="35" width="3" height="10" rx="1" fill="#fff"/></svg></span><span class="icl">V sadě</span></button>
-<button class="ic" id="ib2" type="button" disabled><span class="icb ic2"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="40" width="44" height="10" rx="3" fill="#fff"/><rect x="16" y="27" width="32" height="10" rx="3" fill="#fff" opacity=".8"/><rect x="22" y="14" width="20" height="10" rx="3" fill="#ff7a3d"/></svg><span class="bdg" id="ib2b" hidden></span></span><span class="icl">Varianty</span></button>
-<button class="ic" id="ib3" type="button"><span class="icb ic3"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#3b4752"><rect x="10" y="12" width="10" height="10" rx="2.5"/><rect x="27" y="12" width="10" height="10" rx="2.5"/><rect x="44" y="12" width="10" height="10" rx="2.5"/><rect x="10" y="27" width="10" height="10" rx="2.5"/><rect x="44" y="27" width="10" height="10" rx="2.5"/><rect x="10" y="42" width="10" height="10" rx="2.5"/><rect x="27" y="42" width="10" height="10" rx="2.5"/><rect x="44" y="42" width="10" height="10" rx="2.5"/></g><rect x="27" y="27" width="10" height="10" rx="2.5" fill="#ff5a1f"/></svg></span><span class="icl">Sada</span></button>
+<button class="ic" id="ib1" type="button" disabled><span class="icb ic1"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="14" width="46" height="36" rx="5" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><g fill="#fff"><rect x="15" y="20" width="3" height="7" rx="1"/><rect x="22" y="20" width="3" height="7" rx="1"/><rect x="29" y="20" width="3" height="7" rx="1"/><rect x="36" y="20" width="3" height="7" rx="1"/><rect x="43" y="20" width="3" height="7" rx="1"/><rect x="15" y="37" width="3" height="7" rx="1"/><rect x="22" y="37" width="3" height="7" rx="1"/><rect x="43" y="37" width="3" height="7" rx="1"/></g><circle cx="35" cy="40" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><rect x="33.5" y="35" width="3" height="10" rx="1" fill="#fff"/></svg></span><span class="icl">V sadě</span></button>
+<button class="ic" id="ib2" type="button" disabled><span class="icb ic2"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="40" width="44" height="10" rx="3" fill="#fff"/><rect x="16" y="27" width="32" height="10" rx="3" fill="#fff" opacity=".8"/><rect x="22" y="14" width="20" height="10" rx="3" fill="#ff7a3d"/></svg><span class="bdg" id="ib2b" hidden></span></span><span class="icl">Varianty</span></button>
+<button class="ic" id="ib3" type="button"><span class="icb ic3"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g fill="#3b4752"><rect x="10" y="12" width="10" height="10" rx="2.5"/><rect x="27" y="12" width="10" height="10" rx="2.5"/><rect x="44" y="12" width="10" height="10" rx="2.5"/><rect x="10" y="27" width="10" height="10" rx="2.5"/><rect x="44" y="27" width="10" height="10" rx="2.5"/><rect x="10" y="42" width="10" height="10" rx="2.5"/><rect x="27" y="42" width="10" height="10" rx="2.5"/><rect x="44" y="42" width="10" height="10" rx="2.5"/></g><rect x="27" y="27" width="10" height="10" rx="2.5" fill="#ff5a1f"/></svg></span><span class="icl">Sada</span></button>
 </div>
 </main>
 <div id="fs" class="fs" hidden><div id="fsbox" class="fsbox"></div><button class="fsx" id="fsx" type="button" aria-label="Zavřít">&#10005;</button></div>
@@ -213,44 +179,77 @@ function solve(t){
 }
 
 var $=function(id){return document.getElementById(id)};
-var GEO={},lastR=null,BASE="";
+var GEO={},BASE="";
+function isDark(){
+ var t=document.documentElement.dataset.theme;
+ if(t==="dark")return true;
+ if(t==="light")return false;
+ return window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches;
+}
+function renderThemeBtn(){
+ var d=isDark(),b=$("thm");
+ b.innerHTML=d
+  ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+ b.setAttribute("aria-label",d?"Přepnout na světlý režim":"Přepnout na tmavý režim");
+}
+$("thm").onclick=function(){
+ var next=isDark()?"light":"dark";
+ document.documentElement.dataset.theme=next;
+ sv("theme",next);
+ renderThemeBtn();
+};
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",renderThemeBtn);
+renderThemeBtn();
+
 function buildCase(){
- var o=[],T=[56,118,180,242,304,366,428];
- o.push('<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5744a"/><stop offset="1" stop-color="#6a4327"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#97a0a8"/></linearGradient><linearGradient id="or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb985"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>');
- o.push('<rect width="900" height="510" rx="16" fill="url(#wd)"/><rect x="12" y="12" width="876" height="486" rx="10" fill="#18222e"/>');
- T.forEach(function(t){o.push('<rect x="24" y="'+(t-4)+'" width="852" height="52" rx="4" fill="#0f1720"/><rect x="24" y="'+(t+48)+'" width="852" height="3" fill="#7a5233"/>')});
- function blk(u,x,y,w,h,inside){
-  GEO[u]={x:x,y:y,w:w,h:h,in:inside};
-  o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="url(#st)"/>');
-  o.push(inside?'<text x="'+(x+w/2)+'" y="'+(y+h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#2b3239">'+fmt(u)+'</text>'
-   :'<text x="'+(x+w/2)+'" y="'+(y+h+14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#c9d1d8">'+fmt(u)+'</text>');
+ var o=[],T=[26,98,170,242,314,386,458];
+ o.push('<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e6d43"/><stop offset="1" stop-color="#6b4425"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient><linearGradient id="or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9b54"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient><filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>');
+ o.push('<rect width="900" height="540" rx="18" fill="url(#wd)"/><rect x="14" y="14" width="872" height="512" rx="12" fill="#e7cfa8" stroke="#b99362" stroke-width="2"/>');
+ T.forEach(function(t){
+  o.push('<rect x="24" y="'+t+'" width="852" height="36" rx="4" fill="#cbb086"/>');
+  o.push('<rect x="24" y="'+(t+38)+'" width="852" height="24" rx="4" fill="#1e242b"/>');
+ });
+ function blk(u,x,y,w,h,inside,sy){
+  GEO[u]={x:x,y:y,w:w,h:h,in:inside,sy:sy};
+  o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2.5" fill="url(#st)" stroke="#94a3b8" stroke-width="0.8"/>');
+  if(inside){
+   o.push('<text x="'+(x+w/2)+'" y="'+(y+h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="700" font-size="18" fill="#1e293b">'+fmt(u)+'</text>');
+  }else{
+   var fs=fmt(u).length>5?"11.5":"12.5";
+   o.push('<text x="'+(x+w/2)+'" y="'+(sy+12)+'" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="600" font-size="'+fs+'" fill="#f1f5f9">'+fmt(u)+'</text>');
+  }
  }
  var r1=[1000,2000,2001],i;for(i=2002;i<=2018;i+=2)r1.push(i);for(i=2020;i<=2160;i+=20)r1.push(i);
  var r2=[],r3=[];for(i=2180;i<=2560;i+=20)r2.push(i);for(i=2580;i<=2960;i+=20)r3.push(i);
- [r1,r2,r3].forEach(function(r,k){r.forEach(function(u,j){blk(u,48+j*41.5-3.5,T[k]+6,7,30,false)})});
+ [r1,r2,r3].forEach(function(r,k){r.forEach(function(u,j){blk(u,48+j*41.5-4,T[k]+3,8,30,false,T[k]+38)})});
  var r4=[2980,3000];for(i=4000;i<=17000;i+=1000)r4.push(i);
- r4.forEach(function(u,j){var w=6+j*1.2;blk(u,56+j*52-w/2,T[3]+8,w,28,false)});
- [[18000,50],[19000,100],[20000,150]].forEach(function(p){blk(p[0],p[1],T[4]+6,34,30,false)});
- [[40000,215,80],[60000,330,120],[80000,465,160],[100000,640,200]].forEach(function(p){blk(p[0],p[1],T[4]+6,p[2],30,true)});
- [[120000,48,204],[140000,292,238],[160000,570,272]].forEach(function(p){blk(p[0],p[1],T[5]+6,p[2],30,true)});
- [[180000,48,306],[200000,500,340]].forEach(function(p){blk(p[0],p[1],T[6]+6,p[2],30,true)});
+ r4.forEach(function(u,j){var w=7+j*1.2;blk(u,56+j*52-w/2,T[3]+4,w,28,false,T[3]+38)});
+ [[18000,50],[19000,100],[20000,150]].forEach(function(p){blk(p[0],p[1],T[4]+3,34,30,false,T[4]+38)});
+ [[40000,215,80],[60000,330,120],[80000,465,160],[100000,640,200]].forEach(function(p){blk(p[0],p[1],T[4]+3,p[2],30,true,T[4]+38)});
+ [[120000,48,204],[140000,292,238],[160000,570,272]].forEach(function(p){blk(p[0],p[1],T[5]+3,p[2],30,true,T[5]+38)});
+ [[180000,48,306],[200000,500,340]].forEach(function(p){blk(p[0],p[1],T[6]+3,p[2],30,true,T[6]+38)});
  $("defs").innerHTML=o[0];BASE=o.slice(1).join("");
 }
 function markStr(r){
  var o=[];
  r.forEach(function(u,i){var g=GEO[u];if(!g)return;
-  var cx=g.x+g.w/2,t=fmt(u)+' mm',bw=60+t.length*14,bx=Math.max(8,Math.min(892-bw,cx-bw/2)),by=g.y-48;
-  o.push('<g class="mk" style="animation-delay:'+(i*.3)+'s">');
-  o.push('<rect class="hl" x="'+(g.x-4)+'" y="'+(g.y-4)+'" width="'+(g.w+8)+'" height="'+(g.h+8)+'" rx="5" fill="url(#or)" stroke="#ffd7c0" stroke-width="2" filter="url(#gl)"/>');
-  if(g.in)o.push('<text x="'+cx+'" y="'+(g.y+g.h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="19" fill="#2a1204">'+fmt(u)+'</text>');
-  else o.push('<rect x="'+(cx-24)+'" y="'+(g.y+g.h+3)+'" width="48" height="15" fill="#0f1720"/><text x="'+cx+'" y="'+(g.y+g.h+14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#ffa066">'+fmt(u)+'</text>');
-  o.push('<line x1="'+cx+'" y1="'+(by+34)+'" x2="'+cx+'" y2="'+(g.y-4)+'" stroke="#ff8a50" stroke-width="2"/>');
-  o.push('<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="34" rx="10" fill="#2a1a10" stroke="#ff8a50" stroke-width="2"/><circle cx="'+(bx+19)+'" cy="'+(by+17)+'" r="12" fill="#ff5a1f"/><text x="'+(bx+19)+'" y="'+(by+17)+'" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#fff">'+(i+1)+'</text><text x="'+(bx+42)+'" y="'+(by+17)+'" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="23" fill="#ffe9dc">'+t+'</text></g>');
+  var cx=g.x+g.w/2,txt=fmt(u);
+  o.push('<g class="mk" style="animation-delay:'+(i*.25)+'s">');
+  o.push('<rect class="hl" x="'+(g.x-3)+'" y="'+(g.y-3)+'" width="'+(g.w+6)+'" height="'+(g.h+6)+'" rx="4" fill="url(#or)" stroke="#fff3eb" stroke-width="2" filter="url(#gl)"/>');
+  if(g.in){
+   o.push('<text x="'+cx+'" y="'+(g.y+g.h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="800" font-size="19" fill="#1c0a00">'+txt+'</text>');
+  }else{
+   var pw=Math.min(40,Math.max(28,txt.length*6.8+6)),fs=txt.length>5?"11.5":"12.5";
+   o.push('<rect x="'+(cx-pw/2)+'" y="'+(g.sy+2)+'" width="'+pw+'" height="20" rx="6" fill="#ff5a1f"/>');
+   o.push('<text x="'+cx+'" y="'+(g.sy+12)+'" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="700" font-size="'+fs+'" fill="#ffffff">'+txt+'</text>');
+  }
+  o.push('</g>');
  });
  return '<g>'+o.join("")+'</g>';
 }
 function renderGrid(){
- var ed=$("ed").checked,h="";
+ var h="";
  G.forEach(function(g){
   h+='<div class="grp"><div>'+g.n+'</div><div class="tiles">';
   g.a.forEach(function(u){
@@ -264,22 +263,22 @@ function renderGrid(){
 function renderFavs(){
  $("favs").innerHTML=favs.map(function(v){return '<button class="chip" data-f="'+v+'">'+v+'</button>'}).join("");
 }
-var alts=[],sel=0;
+var alts=[];
 function draw(r){
  used=new Set();var out=$("out");
  r.forEach(function(u){used.add(u)});
  var sum=r.reduce(function(a,b){return a+b},0);
-  out.innerHTML='<div class="resbox"><div class="meta"><b>'+r.length+(r.length===1?' měrka':r.length<5?' měrky':' měrek')+'</b><span>součet '+fmt(sum)+' mm</span></div><div class="rts">'+r.map(function(u,i){return '<div class="rt"><em>'+(i+1)+'</em><b>'+fmt(u)+'</b><i>mm</i></div>'}).join("")+'</div></div>';
+ out.innerHTML='<div class="resbox"><div class="meta"><b>'+r.length+(r.length===1?' měrka':r.length<5?' měrky':' měrek')+'</b><span>součet '+fmt(sum)+' mm</span></div><div class="rts">'+r.map(function(u,i){return '<div class="rt"><em>'+(i+1)+'</em><b>'+fmt(u)+'</b><i>mm</i></div>'}).join("")+'</div></div>';
  $("save").hidden=favs.indexOf(lastVal)>=0;
  renderGrid();
 }
-function thumb(r){return '<svg viewBox="0 0 900 510" role="img" aria-hidden="true">'+BASE+(r?markStr(r):'')+'</svg>'}
+function thumb(r){return '<svg viewBox="0 0 900 540" role="img" aria-hidden="true">'+BASE+(r?markStr(r):'')+'</svg>'}
 function renderWins(){
  var h=alts.slice(1).map(function(r,i){
   var sum=r.reduce(function(a,b){return a+b},0);
-  return '<section class="win"><header><b>Varianta '+(i+2)+'</b><span>'+r.length+' ks, '+fmt(sum)+' mm</span></header><div class="eq">'+r.map(fmt).join(' + ')+'</div><svg class="case" viewBox="0 0 900 510" role="img" tabindex="0" aria-label="Varianta '+(i+2)+' v kufříku">'+BASE+markStr(r)+'</svg></section>';
+  return '<section class="win"><header><b>Varianta '+(i+2)+'</b><span>'+r.length+' ks, '+fmt(sum)+' mm</span></header><div class="eq">'+r.map(fmt).join(' + ')+'</div><svg class="case" viewBox="0 0 900 540" role="img" tabindex="0" aria-label="Varianta '+(i+2)+' v kufříku">'+BASE+markStr(r)+'</svg></section>';
  }).join("");
- h+='<p class="cap">Čísla ve značkách odpovídají pořadí v řádku nad obrázkem. Klepnutím na obrázek ho otevřeš na celou obrazovku.</p>';
+ h+='<p class="cap">Klepnutím na obrázek ho otevřeš na celou obrazovku.</p>';
  $("wins").innerHTML=h;
 }
 function renderBtns(){
@@ -292,7 +291,7 @@ function openSheet(t,w){$("sheett").textContent=t;$("wins").hidden=w!=="wins";$(
 function closeSheet(){$("sheet").hidden=true;document.body.style.overflow=""}
 function calc(){
  var raw=$("in").value.trim().replace(",",".").replace(/\s/g,"");
- var out=$("out");used=new Set();lastVal=null;lastR=null;$("save").hidden=true;$("wins").innerHTML="";$("ib1").disabled=true;$("ib2").disabled=true;$("ib2b").hidden=true;
+ var out=$("out");used=new Set();lastVal=null;$("save").hidden=true;$("wins").innerHTML="";$("ib1").disabled=true;$("ib2").disabled=true;$("ib2b").hidden=true;
  var x=parseFloat(raw);
  if(!raw||isNaN(x)||x<=0){out.innerHTML='<p class="err">Zadej rozměr v mm, např. 37,845.</p>';renderGrid();return}
  var t=Math.round(x*2000);
@@ -331,7 +330,7 @@ $("ib3").onclick=function(){openSheet("Sada, 88 ks","set")};
 $("sheetx").onclick=closeSheet;
 function layoutFs(){var b=$("fsbox"),w=window.innerWidth,h=window.innerHeight;
  b.style.cssText=w<h?'width:'+h+'px;height:'+w+'px;left:'+w+'px;top:0;transform:rotate(90deg)':'width:'+w+'px;height:'+h+'px;left:0;top:0;transform:none'}
-function openFs(sv){$("fsbox").innerHTML='<svg viewBox="0 0 900 510" role="img" aria-label="Sada měrek">'+sv.innerHTML+'</svg>';$("fs").hidden=false;layoutFs();document.body.style.overflow="hidden"}
+function openFs(sv){$("fsbox").innerHTML='<svg viewBox="0 0 900 540" role="img" aria-label="Sada měrek">'+sv.innerHTML+'</svg>';$("fs").hidden=false;layoutFs();document.body.style.overflow="hidden"}
 $("wins").onclick=function(e){var sv=e.target.closest&&e.target.closest("svg.case");if(sv)openFs(sv)};
 $("wins").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches&&e.target.matches("svg.case"))openFs(e.target)});
 function closeFs(){$("fs").hidden=true;$("fsbox").innerHTML="";document.body.style.overflow=""}
