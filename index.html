@@ -46,10 +46,10 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 .meta b{font:700 22px Outfit,system-ui,-apple-system,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .meta span{color:var(--mute);font-size:15px}
 .rts{display:grid;grid-template-columns:1fr;gap:10px}
-.rt{background:var(--accsoft);border:1px solid var(--acc);border-radius:16px;box-shadow:0 4px 10px rgba(255,90,31,.18),0 1px 0 rgba(255,255,255,.5) inset;position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.rt{background:var(--accsoft);border:1px solid var(--acc);border-radius:16px;box-shadow:0 4px 10px rgba(255,90,31,.18),0 1px 0 rgba(255,255,255,.5) inset;position:relative;display:flex;align-items:center;gap:24px;padding:12px 16px}
 .rt::before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
 .rt b{display:inline;margin:0;font:700 30px/1.1 Outfit,system-ui,-apple-system,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.rt i{font-style:normal;color:var(--mute);font-size:13px;margin-left:auto}
+.rt i{font-style:normal;color:var(--mute);font-size:17px;font-weight:700;margin-left:auto}
 .rt em{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 15px/28px Outfit,system-ui,-apple-system,sans-serif;text-align:center;font-style:normal}
 .edit{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--mute);font-size:15px}
 .edit input{width:20px;height:20px;accent-color:var(--acc)}
@@ -106,7 +106,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 </div>
 <p class="sub">Zadej rozměr a uvidíš, které měrky složit.</p>
 <div class="inp">
-<input id="in" type="text" inputmode="decimal" autocomplete="off" placeholder="37,845" aria-label="Požadovaný rozměr v milimetrech">
+<input id="in" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Požadovaný rozměr v milimetrech">
 <span class="unit">mm</span>
 <button class="go" id="go">Spočítat</button>
 </div>
