@@ -39,8 +39,6 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 .set{margin-top:28px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:4px 16px}
 .set summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 .set summary::-webkit-details-marker{display:none}
-.set summary::after{content:"+";color:var(--mute);font-size:20px;line-height:1}
-.set[open] summary::after{content:"\2212"}
 .edit{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--mute);font-size:15px}
 .edit input{width:20px;height:20px;accent-color:var(--acc)}
 .grp{margin-bottom:14px}
@@ -64,8 +62,6 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 .show{margin-top:14px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:4px 16px 14px}
 .show summary{cursor:pointer;padding:14px 0 10px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 .show summary::-webkit-details-marker{display:none}
-.show summary::after{content:"+";color:var(--mute);font-size:20px;line-height:1}
-.show[open] summary::after{content:"\2212"}
 .casewrap{overflow-x:auto;border-radius:12px}
 .case{display:block;width:100%;height:auto}
 .casewrap.big .case{width:900px;max-width:none}
@@ -76,8 +72,63 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 @keyframes glow{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){.mk,.mk .hl{animation:none}}
 .cap{margin:10px 2px 0;color:var(--mute);font-size:14px}
+.altlist{display:flex;flex-direction:column;gap:8px}
+.alt-b{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 14px;font:500 15px Inter,system-ui,sans-serif}
+.alt-b b{display:block;font:700 18px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+.alt-b small{color:var(--mute);font-size:13px}
+.alt-b.on{border-color:var(--acc);background:var(--accsoft)}
+.set,.show{padding:0;overflow:hidden;border:2px solid var(--acc);box-shadow:0 6px 18px rgba(255,90,31,.14)}
+.set summary,.show summary{padding:16px 18px;background:var(--accsoft);font:700 19px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);align-items:center;gap:12px}
+.set summary::after,.show summary::after{content:"";flex:none;width:11px;height:11px;margin:-4px 4px 0 0;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(45deg);transition:transform .2s,margin .2s}
+.set[open] summary::after,.show[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+.set>:not(summary),.show>:not(summary){margin-left:16px;margin-right:16px}
+.set>summary+*,.show>summary+*{margin-top:14px}
+.set[open]>:last-child,.show[open]>:last-child{margin-bottom:16px}
+.case{cursor:zoom-in}
+.fs{position:fixed;inset:0;z-index:100;background:#0b0e11;overflow:hidden}
+.fsbox{position:absolute;transform-origin:top left;padding:10px}
+.fsbox svg{display:block;width:100%;height:100%}
+.fsx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px}
+.wt{font:700 24px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:28px 4px 0}
+.win{margin-top:14px;background:var(--surf);border:2px solid var(--acc);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px rgba(255,90,31,.15)}
+.win header{display:flex;align-items:baseline;gap:10px;padding:14px 18px;background:var(--accsoft)}
+.win header b{font:700 20px "Space Grotesk",system-ui,sans-serif}
+.win header span{margin-left:auto;color:var(--mute);font-size:14px}
+.win .eq{padding:14px 18px 10px;font:700 24px/1.25 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+.win .case{width:100%;padding:0 6px 8px}
+.wt+.win{margin-top:12px}
+.ibs{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.ib{position:relative;display:block;width:100%;padding:0;border:2px solid var(--acc);border-radius:22px;overflow:hidden;background:#18222e;box-shadow:0 8px 22px rgba(255,90,31,.18);text-align:left;color:#fff;font:inherit}
+.ib[hidden]{display:none}
+.ib:active{transform:scale(.99)}
+.ibimg{display:block;aspect-ratio:900/510;width:100%}
+.ibimg svg{display:block;width:100%;height:100%}
+.ibt{position:absolute;left:0;right:0;bottom:0;padding:40px 64px 14px 18px;display:flex;flex-direction:column;background:linear-gradient(transparent,rgba(8,12,16,.94));pointer-events:none}
+.ibt b{font:700 22px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+.ibt small{color:#d7dde2;font-size:14px}
+.ib::after{content:"";position:absolute;right:16px;bottom:16px;width:36px;height:36px;border-radius:50%;background:var(--acc)}
+.ib::before{content:"";position:absolute;right:29px;bottom:29px;width:9px;height:9px;border-top:3px solid #fff;border-right:3px solid #fff;transform:rotate(45deg);z-index:2}
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheethead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.sheethead b{font:700 22px "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+.sx{width:44px;height:44px;border-radius:50%;border:0;background:var(--accsoft);color:var(--ink);font-size:20px}
+.sheetbody{max-width:520px;margin:0 auto;padding:6px 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.sheetbody .edit{margin:14px 0}
+.ics{display:flex;justify-content:center;gap:24px;margin-top:28px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:9px;width:84px;padding:0;background:none;border:0;color:var(--ink);font:inherit;-webkit-tap-highlight-color:transparent}
+.icb{position:relative;display:block;width:76px;height:76px;border-radius:22%;box-shadow:0 7px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s}
+.icb svg{display:block;width:100%;height:100%}
+.ic:active .icb{transform:scale(.92)}
+.ic:disabled{opacity:.35}
+.ic1{background:linear-gradient(150deg,#ff9a63,#ff5a1f)}
+.ic2{background:linear-gradient(150deg,#66747f,#2c353d)}
+.ic3{background:linear-gradient(150deg,#fbfbfc,#c9ced3)}
+.icl{font:500 14px Inter,system-ui,sans-serif;text-align:center}
+.bdg{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--acc);color:#fff;font:700 14px/24px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.bdg[hidden]{display:none}
 </style></head>
 <body>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <main>
 <h1>Měrky</h1>
 <p class="sub">Zadej rozměr a uvidíš, které měrky složit.</p>
@@ -89,17 +140,14 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 <div id="favs" class="favs" aria-label="Oblíbené rozměry"></div>
 <button class="link" id="save" hidden>+ Uložit do oblíbených</button>
 <div id="out"></div>
-<details class="show" id="show" hidden>
-<summary>Ukázat v sadě</summary>
-<div class="casewrap" id="cw"><svg class="case" id="case" viewBox="0 0 900 510" role="img" aria-label="Sada měrek s označenými měrkami"></svg></div>
-<p class="cap">Čísla ve značkách odpovídají pořadí v seznamu. <button class="link" id="zoom" type="button">Zvětšit</button></p>
-</details>
-<details class="set">
-<summary>Sada, 88 ks</summary>
-<label class="edit"><input type="checkbox" id="ed"> Označit chybějící měrky</label>
-<div id="grid"></div>
-</details>
+<div class="ics">
+<button class="ic" id="ib1" type="button" disabled><span class="icb ic1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="14" width="46" height="36" rx="5" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><g fill="#fff"><rect x="15" y="20" width="3" height="7" rx="1"/><rect x="22" y="20" width="3" height="7" rx="1"/><rect x="29" y="20" width="3" height="7" rx="1"/><rect x="36" y="20" width="3" height="7" rx="1"/><rect x="43" y="20" width="3" height="7" rx="1"/><rect x="15" y="37" width="3" height="7" rx="1"/><rect x="22" y="37" width="3" height="7" rx="1"/><rect x="43" y="37" width="3" height="7" rx="1"/></g><circle cx="35" cy="40" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><rect x="33.5" y="35" width="3" height="10" rx="1" fill="#fff"/></svg></span><span class="icl">V sadě</span></button>
+<button class="ic" id="ib2" type="button" disabled><span class="icb ic2"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="40" width="44" height="10" rx="3" fill="#fff"/><rect x="16" y="27" width="32" height="10" rx="3" fill="#fff" opacity=".8"/><rect x="22" y="14" width="20" height="10" rx="3" fill="#ff7a3d"/></svg><span class="bdg" id="ib2b" hidden></span></span><span class="icl">Varianty</span></button>
+<button class="ic" id="ib3" type="button"><span class="icb ic3"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#3b4752"><rect x="10" y="12" width="10" height="10" rx="2.5"/><rect x="27" y="12" width="10" height="10" rx="2.5"/><rect x="44" y="12" width="10" height="10" rx="2.5"/><rect x="10" y="27" width="10" height="10" rx="2.5"/><rect x="44" y="27" width="10" height="10" rx="2.5"/><rect x="10" y="42" width="10" height="10" rx="2.5"/><rect x="27" y="42" width="10" height="10" rx="2.5"/><rect x="44" y="42" width="10" height="10" rx="2.5"/></g><rect x="27" y="27" width="10" height="10" rx="2.5" fill="#ff5a1f"/></svg></span><span class="icl">Sada</span></button>
+</div>
 </main>
+<div id="fs" class="fs" hidden><div id="fsbox" class="fsbox"></div><button class="fsx" id="fsx" type="button" aria-label="Zavřít">&#10005;</button></div>
+<div id="sheet" class="sheet" hidden><div class="sheethead"><b id="sheett"></b><button class="sx" id="sheetx" type="button" aria-label="Zavřít">&#10005;</button></div><div class="sheetbody"><div id="wins"></div><div id="setpane" hidden><label class="edit"><input type="checkbox" id="ed"> Označit chybějící měrky</label><div id="grid"></div></div></div></div>
 
 <script>
 (function(){
@@ -137,12 +185,13 @@ function prep(){
  de=new Map();
  var D=combos(av(G[2]),2),E=combos(av(G[3]),3);
  E.forEach(function(e){D.forEach(function(d){
-  var s=e.s+d.s,n=e.c.length+d.c.length,o=de.get(s);
-  if(!o||o.c.length>n)de.set(s,{c:e.c.concat(d.c)});
+  var s=e.s+d.s,o=de.get(s);
+  if(!o){o=[];de.set(s,o)}
+  o.push(e.c.concat(d.c));
  })});
 }
 function solve(t){
- var best=null;
+ var sols=[],bn=99;
  for(var i=0;i<combosAB.length;i++){
   var ab=combosAB[i];
   for(var j=0;j<cc.length;j++){
@@ -150,15 +199,21 @@ function solve(t){
    if(rem<0)continue;
    var h=de.get(rem);
    if(!h)continue;
-   var n=ab.c.length+cc[j].c.length+h.c.length;
-   if(!best||n<best.length)best=ab.c.concat(cc[j].c,h.c);
+   for(var k=0;k<h.length;k++){
+    var n=ab.c.length+cc[j].c.length+h[k].length;
+    if(n>bn+1||(n>bn&&sols.length>3000))continue;
+    if(n<bn)bn=n;
+    sols.push(ab.c.concat(cc[j].c,h[k]));
+   }
   }
  }
- return best&&best.sort(function(a,b){return b-a});
+ sols=sols.filter(function(x){return x.length<=bn+1});
+ sols.sort(function(a,b){return a.length-b.length});
+ return sols.slice(0,8).map(function(x){return x.sort(function(a,b){return b-a})});
 }
 
 var $=function(id){return document.getElementById(id)};
-var GEO={},lastR=null;
+var GEO={},lastR=null,BASE="";
 function buildCase(){
  var o=[],T=[56,118,180,242,304,366,428];
  o.push('<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5744a"/><stop offset="1" stop-color="#6a4327"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#97a0a8"/></linearGradient><linearGradient id="or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb985"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>');
@@ -168,7 +223,7 @@ function buildCase(){
   GEO[u]={x:x,y:y,w:w,h:h,in:inside};
   o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="url(#st)"/>');
   o.push(inside?'<text x="'+(x+w/2)+'" y="'+(y+h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#2b3239">'+fmt(u)+'</text>'
-   :'<text x="'+(x+w/2)+'" y="'+(y+h+14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#c9d1d8">'+fmt(u)+'</text>');
+   :'<text x="'+(x+w/2)+'" y="'+(y+h+14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#c9d1d8">'+fmt(u)+'</text>');
  }
  var r1=[1000,2000,2001],i;for(i=2002;i<=2018;i+=2)r1.push(i);for(i=2020;i<=2160;i+=20)r1.push(i);
  var r2=[],r3=[];for(i=2180;i<=2560;i+=20)r2.push(i);for(i=2580;i<=2960;i+=20)r3.push(i);
@@ -179,22 +234,20 @@ function buildCase(){
  [[40000,215,80],[60000,330,120],[80000,465,160],[100000,640,200]].forEach(function(p){blk(p[0],p[1],T[4]+6,p[2],30,true)});
  [[120000,48,204],[140000,292,238],[160000,570,272]].forEach(function(p){blk(p[0],p[1],T[5]+6,p[2],30,true)});
  [[180000,48,306],[200000,500,340]].forEach(function(p){blk(p[0],p[1],T[6]+6,p[2],30,true)});
- $("case").innerHTML=o.join("");
+ $("defs").innerHTML=o[0];BASE=o.slice(1).join("");
 }
-function marks(r){
+function markStr(r){
  var o=[];
  r.forEach(function(u,i){var g=GEO[u];if(!g)return;
-  var cx=g.x+g.w/2,t=fmt(u)+' mm',bw=52+t.length*12,bx=Math.max(8,Math.min(892-bw,cx-bw/2)),by=g.y-48;
+  var cx=g.x+g.w/2,t=fmt(u)+' mm',bw=60+t.length*14,bx=Math.max(8,Math.min(892-bw,cx-bw/2)),by=g.y-48;
   o.push('<g class="mk" style="animation-delay:'+(i*.3)+'s">');
   o.push('<rect class="hl" x="'+(g.x-4)+'" y="'+(g.y-4)+'" width="'+(g.w+8)+'" height="'+(g.h+8)+'" rx="5" fill="url(#or)" stroke="#ffd7c0" stroke-width="2" filter="url(#gl)"/>');
   if(g.in)o.push('<text x="'+cx+'" y="'+(g.y+g.h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="19" fill="#2a1204">'+fmt(u)+'</text>');
-  else o.push('<rect x="'+(cx-24)+'" y="'+(g.y+g.h+3)+'" width="48" height="15" fill="#0f1720"/><text x="'+cx+'" y="'+(g.y+g.h+14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#ffa066">'+fmt(u)+'</text>');
+  else o.push('<rect x="'+(cx-24)+'" y="'+(g.y+g.h+3)+'" width="48" height="15" fill="#0f1720"/><text x="'+cx+'" y="'+(g.y+g.h+14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#ffa066">'+fmt(u)+'</text>');
   o.push('<line x1="'+cx+'" y1="'+(by+34)+'" x2="'+cx+'" y2="'+(g.y-4)+'" stroke="#ff8a50" stroke-width="2"/>');
-  o.push('<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="34" rx="10" fill="#2a1a10" stroke="#ff8a50" stroke-width="2"/><circle cx="'+(bx+19)+'" cy="'+(by+17)+'" r="12" fill="#ff5a1f"/><text x="'+(bx+19)+'" y="'+(by+17)+'" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#fff">'+(i+1)+'</text><text x="'+(bx+38)+'" y="'+(by+17)+'" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="19" fill="#ffe9dc">'+t+'</text></g>');
+  o.push('<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="34" rx="10" fill="#2a1a10" stroke="#ff8a50" stroke-width="2"/><circle cx="'+(bx+19)+'" cy="'+(by+17)+'" r="12" fill="#ff5a1f"/><text x="'+(bx+19)+'" y="'+(by+17)+'" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#fff">'+(i+1)+'</text><text x="'+(bx+42)+'" y="'+(by+17)+'" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="23" fill="#ffe9dc">'+t+'</text></g>');
  });
- $("case").insertAdjacentHTML("beforeend",'');
- var old=$("case").querySelector("#mk");if(old)old.remove();
- $("case").insertAdjacentHTML("beforeend",'<g id="mk">'+o.join("")+'</g>');
+ return '<g>'+o.join("")+'</g>';
 }
 function renderGrid(){
  var ed=$("ed").checked,h="";
@@ -211,22 +264,43 @@ function renderGrid(){
 function renderFavs(){
  $("favs").innerHTML=favs.map(function(v){return '<button class="chip" data-f="'+v+'">'+v+'</button>'}).join("");
 }
+var alts=[],sel=0;
+function draw(r){
+ used=new Set();var out=$("out");
+ r.forEach(function(u){used.add(u)});
+ var sum=r.reduce(function(a,b){return a+b},0);
+  out.innerHTML='<div class="resbox"><div class="meta"><b>'+r.length+(r.length===1?' měrka':r.length<5?' měrky':' měrek')+'</b><span>součet '+fmt(sum)+' mm</span></div><div class="rts">'+r.map(function(u,i){return '<div class="rt"><em>'+(i+1)+'</em><b>'+fmt(u)+'</b><i>mm</i></div>'}).join("")+'</div></div>';
+ $("save").hidden=favs.indexOf(lastVal)>=0;
+ renderGrid();
+}
+function thumb(r){return '<svg viewBox="0 0 900 510" role="img" aria-hidden="true">'+BASE+(r?markStr(r):'')+'</svg>'}
+function renderWins(){
+ var h=alts.slice(1).map(function(r,i){
+  var sum=r.reduce(function(a,b){return a+b},0);
+  return '<section class="win"><header><b>Varianta '+(i+2)+'</b><span>'+r.length+' ks, '+fmt(sum)+' mm</span></header><div class="eq">'+r.map(fmt).join(' + ')+'</div><svg class="case" viewBox="0 0 900 510" role="img" tabindex="0" aria-label="Varianta '+(i+2)+' v kufříku">'+BASE+markStr(r)+'</svg></section>';
+ }).join("");
+ h+='<p class="cap">Čísla ve značkách odpovídají pořadí v řádku nad obrázkem. Klepnutím na obrázek ho otevřeš na celou obrazovku.</p>';
+ $("wins").innerHTML=h;
+}
+function renderBtns(){
+ $("ib1").disabled=false;
+ var m=alts.length-1;
+ $("ib2").disabled=m<1;
+ $("ib2b").hidden=m<1;$("ib2b").textContent=m;
+}
+function openSheet(t,w){$("sheett").textContent=t;$("wins").hidden=w!=="wins";$("setpane").hidden=w!=="set";$("sheet").hidden=false;$("sheet").scrollTop=0;document.body.style.overflow="hidden";if(w==="set")renderGrid()}
+function closeSheet(){$("sheet").hidden=true;document.body.style.overflow=""}
 function calc(){
  var raw=$("in").value.trim().replace(",",".").replace(/\s/g,"");
- var out=$("out");used=new Set();lastVal=null;lastR=null;$("save").hidden=true;$("show").hidden=true;
+ var out=$("out");used=new Set();lastVal=null;lastR=null;$("save").hidden=true;$("wins").innerHTML="";$("ib1").disabled=true;$("ib2").disabled=true;$("ib2b").hidden=true;
  var x=parseFloat(raw);
  if(!raw||isNaN(x)||x<=0){out.innerHTML='<p class="err">Zadej rozměr v mm, např. 37,845.</p>';renderGrid();return}
  var t=Math.round(x*2000);
  if(Math.abs(x*2000-t)>1e-6){out.innerHTML='<p class="err">Rozměr musí být násobek 0,0005 mm.</p>';renderGrid();return}
  if(x>300){out.innerHTML='<p class="err">Maximum je 300 mm.</p>';renderGrid();return}
- var r=solve(t);
+ alts=solve(t).slice(0,3);var r=alts[0];
  if(!r){out.innerHTML='<p class="err">Tento rozměr nejde z dostupných měrek složit.</p>';renderGrid();return}
- r.forEach(function(u){used.add(u)});
- var sum=r.reduce(function(a,b){return a+b},0);
- lastVal=String(x).replace(".",",");
- out.innerHTML='<div class="resbox"><div class="meta"><b>'+r.length+(r.length===1?' měrka':r.length<5?' měrky':' měrek')+'</b><span>součet '+fmt(sum)+' mm</span></div><div class="rts">'+r.map(function(u,i){return '<div class="rt"><em>'+(i+1)+'</em><b>'+fmt(u)+'</b><i>mm</i></div>'}).join("")+'</div></div>';
- $("save").hidden=favs.indexOf(lastVal)>=0;lastR=r;$("show").hidden=false;if($("show").open)marks(r);
- renderGrid();
+ lastVal=String(x).replace(".",",");draw(r);renderWins();renderBtns();
 }
 $("go").onclick=calc;
 $("in").addEventListener("keydown",function(e){if(e.key==="Enter"){calc();$("in").blur()}});
@@ -242,7 +316,6 @@ $("favs").addEventListener("contextmenu",function(e){
  if(f){e.preventDefault();favs=favs.filter(function(v){return v!==f});sv("favs",favs);renderFavs()}
 });
 $("ed").onchange=renderGrid;
-$("show").addEventListener("toggle",function(){if($("show").open&&lastR)marks(lastR)});
 $("grid").onclick=function(e){
  var u=e.target.getAttribute&&e.target.getAttribute("data-u");
  if(!u||!$("ed").checked)return;
@@ -252,7 +325,19 @@ $("grid").onclick=function(e){
  if(lastVal)calc();else renderGrid();
 };
 buildCase();
-$("zoom").onclick=function(){var b=$("cw").classList.toggle("big");this.textContent=b?"Zmenšit":"Zvětšit"};
+$("ib1").onclick=function(){var t=document.createElement("div");t.innerHTML=thumb(alts[0]);openFs(t.firstChild)};
+$("ib2").onclick=function(){openSheet("Další možnosti sestavení","wins")};
+$("ib3").onclick=function(){openSheet("Sada, 88 ks","set")};
+$("sheetx").onclick=closeSheet;
+function layoutFs(){var b=$("fsbox"),w=window.innerWidth,h=window.innerHeight;
+ b.style.cssText=w<h?'width:'+h+'px;height:'+w+'px;left:'+w+'px;top:0;transform:rotate(90deg)':'width:'+w+'px;height:'+h+'px;left:0;top:0;transform:none'}
+function openFs(sv){$("fsbox").innerHTML='<svg viewBox="0 0 900 510" role="img" aria-label="Sada měrek">'+sv.innerHTML+'</svg>';$("fs").hidden=false;layoutFs();document.body.style.overflow="hidden"}
+$("wins").onclick=function(e){var sv=e.target.closest&&e.target.closest("svg.case");if(sv)openFs(sv)};
+$("wins").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches&&e.target.matches("svg.case"))openFs(e.target)});
+function closeFs(){$("fs").hidden=true;$("fsbox").innerHTML="";document.body.style.overflow=""}
+$("fs").onclick=closeFs;
+window.addEventListener("resize",function(){if(!$("fs").hidden)layoutFs()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!$("fs").hidden)closeFs();else if(!$("sheet").hidden)closeSheet()}});
 prep();renderFavs();renderGrid();
 })();
 </script>
